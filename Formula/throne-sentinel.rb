@@ -10,12 +10,9 @@ class ThroneSentinel < Formula
   depends_on :macos
 
   def install
-    system "cargo", "build", "--release", "--locked", "--workspace"
-    system "cargo", "build", "--release", "--locked", "-p", "sentinel-cli", "--features", "packaged"
-
-    bin.install "target/release/throne-sentinel"
-    bin.install "target/release/throne-sentineld"
-    bin.install "target/release/throne-sentinel-tray"
+    system "cargo", "install", *std_cargo_args(path: "crates/sentinel-cli"), "--features", "packaged"
+    system "cargo", "install", *std_cargo_args(path: "crates/sentinel-daemon")
+    system "cargo", "install", *std_cargo_args(path: "crates/sentinel-tray")
     pkgshare.install "config.example.toml"
   end
 
