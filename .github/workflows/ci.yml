@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tap-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+jobs:
+  lint:
+    name: Workflow & Formula Lint
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Lint GitHub Actions workflows (actionlint)
+        uses: raven-actions/actionlint@b2c081142d48083ced1b35912160cab58b91b816 # v2.3.0
+        with:
+          shellcheck: true
+
+      - name: Check Ruby syntax on formulas
+        run: |
+          for f in Formula/*.rb; do
+            ruby -c "$f"
+          done
+
+  audit:
+    name: Homebrew Formula Audit (macOS)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Audit tap formula with brew style
+        run: |
+          TAP_DIR="$(brew --repository)/Library/Taps/websanya/homebrew-tap"
+          mkdir -p "$(dirname "$TAP_DIR")"
+          ln -s "$PWD" "$TAP_DIR"
+          brew style websanya/tap/throne-sentinel
+          brew audit --strict --formula websanya/tap/throne-sentinel

@@ -1,0 +1,33 @@
+# websanya/homebrew-tap
+
+Homebrew tap for tools maintained by Alexander Goncharov (`websanya`).
+
+## Usage
+
+```bash
+brew tap websanya/tap
+brew install throne-sentinel
+```
+
+Or install in one command:
+
+```bash
+brew install websanya/tap/throne-sentinel
+```
+
+## Available formulas
+
+| Formula | Description | Repository |
+|---|---|---|
+| `throne-sentinel` | Fail-closed OS firewall guard, menu-bar controller, CLI, and release updater for `Throne --headless` | [websanya/throne-sentinel](https://github.com/websanya/throne-sentinel) |
+
+## Updating
+
+```bash
+brew update
+brew upgrade websanya/tap/throne-sentinel
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).
