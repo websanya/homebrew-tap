@@ -48,4 +48,5 @@ jobs:
           mkdir -p "$(dirname "$TAP_DIR")"
           ln -s "$PWD" "$TAP_DIR"
           brew style websanya/tap/throne-sentinel
+          brew trust websanya/tap
           brew audit --strict --formula websanya/tap/throne-sentinel
