@@ -1,18 +1,21 @@
 class ThroneSentinel < Formula
   desc "Fail-closed OS firewall guard, menu-bar controller, and updater for Throne"
-  homepage "https://github.com/websanya/throne-sentinel"
-  url "https://github.com/websanya/throne-sentinel/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "6667ead9f8c06297f58623c293ec2d5e88483d487af48f386f9794f6e92cfbfc"
+  homepage "https://websanya.github.io/throne-sentinel/"
   license "MIT"
 
-  depends_on "cmake" => :build
-  depends_on "rust" => :build
-  depends_on :macos
+  on_macos do
+    on_arm do
+      url "https://github.com/websanya/throne-sentinel/releases/download/v0.2.0/throne-sentinel-v0.2.0-macos-arm64-brew.tar.gz"
+      sha256 "c4370ca6a68897f583c54ffff07130ac823939c1f4b839e7cc590cfe5558f814"
+    end
+    on_intel do
+      url "https://github.com/websanya/throne-sentinel/releases/download/v0.2.0/throne-sentinel-v0.2.0-macos-amd64-brew.tar.gz"
+      sha256 "45b0bb5075ca146f99b67b38082b975c6b13a2eed166ce41c6c18894516566ae"
+    end
+  end
 
   def install
-    system "cargo", "install", *std_cargo_args(path: "crates/sentinel-cli"), "--features", "packaged"
-    system "cargo", "install", *std_cargo_args(path: "crates/sentinel-daemon")
-    system "cargo", "install", *std_cargo_args(path: "crates/sentinel-tray")
+    bin.install "throne-sentinel", "throne-sentineld", "throne-sentinel-tray"
     pkgshare.install "config.example.toml"
   end
 
