@@ -1,6 +1,6 @@
 # websanya/homebrew-tap
 
-Homebrew tap for tools maintained by Alexander Goncharov (`websanya`).
+Homebrew tap for tools maintained by Alexander Goncharov ([websanya](https://github.com/websanya)). See the [throne-sentinel page](https://websanya.github.io/throne-sentinel/) for setup details, or browse all projects at [websanya.github.io](https://websanya.github.io/).
 
 ## Usage
 
@@ -9,7 +9,7 @@ brew tap websanya/tap
 brew install throne-sentinel
 ```
 
-Or install in one command:
+Or install in one command.
 
 ```bash
 brew install websanya/tap/throne-sentinel
