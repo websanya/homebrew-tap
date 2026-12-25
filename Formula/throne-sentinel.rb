@@ -5,12 +5,12 @@ class ThroneSentinel < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/websanya/throne-sentinel/releases/download/v0.4.0/throne-sentinel-v0.4.0-macos-arm64-brew.tar.gz"
-      sha256 "820fbfd690a496f11a28653790f62941676cdf737398e7017b2c158cd13d63bd"
+      url "https://github.com/websanya/throne-sentinel/releases/download/v0.4.1/throne-sentinel-v0.4.1-macos-arm64-brew.tar.gz"
+      sha256 "d2894f80ebfbd4e2327205420303ee45291279a5f8c8afe05e9360236fd0c809"
     end
     on_intel do
-      url "https://github.com/websanya/throne-sentinel/releases/download/v0.4.0/throne-sentinel-v0.4.0-macos-amd64-brew.tar.gz"
-      sha256 "2db326662d9b94f24dbc7d75e01d95d0b85b937b112b7c1512d122729e810767"
+      url "https://github.com/websanya/throne-sentinel/releases/download/v0.4.1/throne-sentinel-v0.4.1-macos-amd64-brew.tar.gz"
+      sha256 "504745ba5efc847e60efebe406a361504cbdb80b5f13d8065ae1d0ff44f6819e"
     end
   end
 
