@@ -1,5 +1,7 @@
 # websanya/homebrew-tap
 
+[![CI](https://github.com/websanya/homebrew-tap/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/websanya/homebrew-tap/actions/workflows/ci.yml)
+
 Homebrew tap for tools maintained by Alexander Goncharov ([websanya](https://github.com/websanya)). See the [throne-sentinel page](https://websanya.github.io/throne-sentinel/) for setup details, or browse all projects at [websanya.github.io](https://websanya.github.io/).
 
 ## Usage
